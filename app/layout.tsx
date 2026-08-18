@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { SiteMotion } from "./components/SiteMotion";
+import { IntroGate } from "./components/IntroGate";
+import { KiteCursor } from "./components/KiteCursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,6 +55,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <IntroGate />
+        <KiteCursor />
+        <SiteMotion />
         <SiteHeader />
         {children}
         <SiteFooter />

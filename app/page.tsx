@@ -1,6 +1,5 @@
-import Link from "next/link";
-import Image from "next/image";
 import { ExperienceSection } from "./components/ExperienceSection";
+import { JourneyHero } from "./components/JourneyHero";
 import { featuredProjects } from "./data/projects";
 import { profile } from "./data/profile";
 
@@ -16,30 +15,7 @@ export default function Home() {
 
   return (
     <main>
-      <section className="hero shell" id="top">
-        <div className="hero-copy">
-          <p className="kicker"><span /> {profile.fullName} · Computer Science</p>
-          <h1 aria-label="Reliable software, built with intent.">
-            <span className="headline-line">Reliable software,</span>
-            <span className="headline-line"><em>built with intent.</em></span>
-          </h1>
-          <p className="hero-intro">
-            Backend systems, distributed software, and applied AI—designed, tested, and documented beyond the classroom.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/projects">Explore projects <span aria-hidden="true">→</span></Link>
-            <a className="button button-secondary" href="#work">Selected work <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <aside className="hero-brief" aria-label="Current direction">
-          <p className="hero-brief-label">Current direction · 2026</p>
-          <p className="hero-brief-statement">Backend-first engineering with a systems mindset and practical AI integration.</p>
-          {profile.internshipAvailability && (
-            <p className="hero-availability"><span className="status-dot" /> {profile.internshipAvailability}</p>
-          )}
-        </aside>
-      </section>
+      <JourneyHero />
 
       <div className="proof-strip" aria-label="Engineering principles">
         <div className="shell proof-strip-inner">
@@ -184,18 +160,6 @@ export default function Home() {
           <div className="about-heading">
             <p className="section-index inverse">05 / About</p>
             <h2>Student mindset.<br />Engineering standards.</h2>
-            {profile.profilePhotoPath && (
-              <figure className="profile-portrait">
-                <Image
-                  src={profile.profilePhotoPath}
-                  alt={`Portrait of ${profile.fullName}`}
-                  width={1365}
-                  height={2048}
-                  sizes="(max-width: 900px) 240px, 280px"
-                  unoptimized
-                />
-              </figure>
-            )}
           </div>
           <div className="about-copy">
             <p className="about-lead">I’m completing my undergraduate Computer Science studies while building software that behaves like a real system—not just a classroom demo.</p>

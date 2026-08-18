@@ -43,18 +43,9 @@ export function SiteHeader() {
     label === "Projects" ? pathname.startsWith("/projects") : label === "Home" && pathname === "/";
 
   return (
-    <header className="site-header shell">
+    <header className={`site-header shell${pathname === "/" ? " home-header" : ""}`}>
       <Link className="wordmark" href="/" aria-label={`${profile.fullName}, home`}>
-        <span className="wordmark-mark" aria-hidden="true">
-          {profile.profilePhotoPath ? (
-            // The direct asset avoids the Vinext image-optimizer path, which is
-            // not available in the local Cloudflare preview runtime.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={profile.profilePhotoPath} alt="" />
-          ) : (
-            "NP"
-          )}
-        </span>
+        <span className="wordmark-mark" aria-hidden="true">NT</span>
         <span>{profile.fullName}</span>
       </Link>
 
