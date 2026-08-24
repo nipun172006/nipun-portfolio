@@ -63,8 +63,8 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /download="Nipun_Patel_Thumu_Resume\.pdf"/);
   assert.match(html, /Email me/);
   assert.match(html, /class="contact-orbit"/);
-  assert.match(html, /src="\/nipun-character-v1\.webp"/);
-  assert.match(html, /Nipun wearing sunglasses and a glasses cord/);
+  assert.doesNotMatch(html, /<meta[^>]+(?:og:image|twitter:image)/i);
+  assert.doesNotMatch(html, /<img[^>]+nipun-character-v1\.webp/i);
   assert.doesNotMatch(html, /Illustrated from life|Nipun, in motion/);
   assert.doesNotMatch(html, /profile\.jpg/);
   assert.doesNotMatch(html, /_vinext\/image/);
@@ -132,10 +132,11 @@ test("renders accessible shared navigation", async () => {
 });
 
 test("renders confirmed profile facts and keeps optional details private", async () => {
-  const [profile, page, journeyHero] = await Promise.all([
+  const [profile, page, journeyHero, aboutPortrait] = await Promise.all([
     readFile(new URL("../app/data/profile.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/JourneyHero.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/AboutPortrait.tsx", import.meta.url), "utf8"),
   ]);
 
   assert.match(profile, /professionalEmail: "nipunthumu17@gmail\.com"/);
@@ -150,6 +151,9 @@ test("renders confirmed profile facts and keeps optional details private", async
   assert.match(profile, /profileIllustrationPath: "\/nipun-character-v1\.webp"/);
   assert.match(profile, /resumePath: "\/resume\.pdf"/);
   assert.doesNotMatch(page, /Portrait of|profilePhotoPath/);
+  assert.match(page, /<AboutPortrait src=\{profile\.profileIllustrationPath\}/);
+  assert.match(aboutPortrait, /isOpen &&/);
+  assert.match(aboutPortrait, /Nipun wearing sunglasses and a glasses cord/);
   assert.doesNotMatch(journeyHero, /fillText\(["']17["']/);
   assert.doesNotMatch(page, /YOUR_EMAIL_HERE|YOUR_LINKEDIN/);
 });

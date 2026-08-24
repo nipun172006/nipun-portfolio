@@ -1,3 +1,4 @@
+import { AboutPortrait } from "./components/AboutPortrait";
 import { ExperienceSection } from "./components/ExperienceSection";
 import { JourneyHero } from "./components/JourneyHero";
 import { featuredProjects } from "./data/projects";
@@ -161,19 +162,7 @@ export default function Home() {
             <p className="section-index inverse">05 / About</p>
             <h2>Student mindset.<br />Engineering standards.</h2>
             {profile.profileIllustrationPath && (
-              <figure className="about-character">
-                <span className="about-character-orbit" aria-hidden="true" />
-                <span className="about-character-line" aria-hidden="true" />
-                <span className="about-character-glint" aria-hidden="true" />
-                {/* The direct image path avoids runtime image-proxy failures on the deployed worker. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={profile.profileIllustrationPath}
-                  alt="Nipun wearing sunglasses and a glasses cord"
-                  width="1024"
-                  height="1536"
-                />
-              </figure>
+              <AboutPortrait src={profile.profileIllustrationPath} />
             )}
           </div>
           <div className="about-copy">
