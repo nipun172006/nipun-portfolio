@@ -54,6 +54,9 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /Scaler School of Technology/);
   assert.match(html, /BITS Pilani/);
   assert.match(html, /aria-label="Primary navigation"/);
+  assert.match(html, /class="wordmark-goggles"/);
+  assert.match(html, /class="wordmark-cord"/);
+  assert.doesNotMatch(html, />NT</);
   assert.match(html, /href="https:\/\/github\.com\/nipun172006"/);
   assert.match(html, /href="https:\/\/in\.linkedin\.com\/in\/nipun-thumu17"/);
   assert.match(html, /href="\/resume\.pdf"/);
@@ -61,7 +64,8 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /Email me/);
   assert.match(html, /class="contact-orbit"/);
   assert.match(html, /src="\/nipun-character-v1\.webp"/);
-  assert.match(html, /Stylized illustrated portrait of Nipun wearing sunglasses and a glasses cord/);
+  assert.match(html, /Nipun wearing sunglasses and a glasses cord/);
+  assert.doesNotMatch(html, /Illustrated from life|Nipun, in motion/);
   assert.doesNotMatch(html, /profile\.jpg/);
   assert.doesNotMatch(html, /_vinext\/image/);
   assert.doesNotMatch(html, /YOUR_|codex-preview|Starter Project|SkeletonPreview/);

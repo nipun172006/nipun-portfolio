@@ -45,7 +45,14 @@ export function SiteHeader() {
   return (
     <header className={`site-header shell${pathname === "/" ? " home-header" : ""}`}>
       <Link className="wordmark" href="/" aria-label={`${profile.fullName}, home`}>
-        <span className="wordmark-mark" aria-hidden="true">NT</span>
+        <span className="wordmark-mark" aria-hidden="true">
+          <span className="wordmark-goggles">
+            <span className="wordmark-lens wordmark-lens-left" />
+            <span className="wordmark-lens wordmark-lens-right" />
+            <span className="wordmark-bridge" />
+            <span className="wordmark-cord" />
+          </span>
+        </span>
         <span>{profile.fullName}</span>
       </Link>
 

@@ -169,11 +169,10 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={profile.profileIllustrationPath}
-                  alt="Stylized illustrated portrait of Nipun wearing sunglasses and a glasses cord"
+                  alt="Nipun wearing sunglasses and a glasses cord"
                   width="1024"
                   height="1536"
                 />
-                <figcaption><span>Illustrated from life</span><strong>Nipun, in motion.</strong></figcaption>
               </figure>
             )}
           </div>
