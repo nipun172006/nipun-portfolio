@@ -160,6 +160,22 @@ export default function Home() {
           <div className="about-heading">
             <p className="section-index inverse">05 / About</p>
             <h2>Student mindset.<br />Engineering standards.</h2>
+            {profile.profileIllustrationPath && (
+              <figure className="about-character">
+                <span className="about-character-orbit" aria-hidden="true" />
+                <span className="about-character-line" aria-hidden="true" />
+                <span className="about-character-glint" aria-hidden="true" />
+                {/* The direct image path avoids runtime image-proxy failures on the deployed worker. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={profile.profileIllustrationPath}
+                  alt="Stylized illustrated portrait of Nipun wearing sunglasses and a glasses cord"
+                  width="1024"
+                  height="1536"
+                />
+                <figcaption><span>Illustrated from life</span><strong>Nipun, in motion.</strong></figcaption>
+              </figure>
+            )}
           </div>
           <div className="about-copy">
             <p className="about-lead">I’m completing my undergraduate Computer Science studies while building software that behaves like a real system—not just a classroom demo.</p>
@@ -182,24 +198,34 @@ export default function Home() {
       <section className="contact shell" id="contact">
         <p className="section-index">06 / Next step</p>
         <div className="contact-row">
-          <h2>Have an engineering problem worth solving?</h2>
-          <div className="contact-actions">
+          <div className="contact-copy">
+            <h2>Have an engineering problem worth solving?</h2>
+            <p>Open to thoughtful software engineering conversations, internships, and systems worth building carefully.</p>
+          </div>
+          <div className="contact-orbit" aria-label="Contact options">
+            <span className="contact-orbit-ring contact-orbit-ring-one" aria-hidden="true" />
+            <span className="contact-orbit-ring contact-orbit-ring-two" aria-hidden="true" />
+            <span className="contact-orbit-kite" aria-hidden="true"><i /></span>
             {profile.professionalEmail && (
-              <a className="button button-secondary" href={`mailto:${profile.professionalEmail}`}>Send an email <span aria-hidden="true">→</span></a>
-            )}
-            {profile.linkedInUrl && (
-              <a className="button button-secondary" href={profile.linkedInUrl} target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-            )}
-            {profile.resumePath && (
-              <a
-                className="button button-secondary"
-                href={profile.resumePath}
-                download="Nipun_Patel_Thumu_Resume.pdf"
-              >
-                Download résumé <span aria-hidden="true">↓</span>
+              <a className="contact-orbit-primary" href={`mailto:${profile.professionalEmail}`}>
+                <span>Start a conversation</span>
+                <strong>Email me</strong>
+                <i aria-hidden="true">↗</i>
               </a>
             )}
-            <a className="button button-primary" href={profile.githubUrl} target="_blank" rel="noreferrer">Start with GitHub <span aria-hidden="true">↗</span></a>
+            {profile.linkedInUrl && (
+              <a
+                className="contact-orbit-satellite"
+                href={profile.linkedInUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span aria-hidden="true">in</span>
+                <strong>LinkedIn</strong>
+                <i aria-hidden="true">↗</i>
+              </a>
+            )}
+            <p className="contact-orbit-note"><i /> Open to internships</p>
           </div>
         </div>
       </section>

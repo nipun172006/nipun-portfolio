@@ -13,6 +13,7 @@ export type ProfileData = {
   resumePath: string | null;
   internshipAvailability: string | null;
   profilePhotoPath: string | null;
+  profileIllustrationPath: string | null;
 };
 
 /**
@@ -35,4 +36,5 @@ export const profile: ProfileData = {
   resumePath: "/resume.pdf",
   internshipAvailability: "Available for software engineering internships year-round",
   profilePhotoPath: "/profile.jpg",
+  profileIllustrationPath: "/nipun-character-v1.webp",
 };

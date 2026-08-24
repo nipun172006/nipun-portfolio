@@ -33,10 +33,10 @@ test("server-renders the portfolio homepage", async () => {
     html,
     /<title>Nipun Patel Thumu — Backend &amp; Applied AI Engineering<\/title>/i,
   );
-  assert.match(html, /Reliable software/);
-  assert.match(html, /Explore projects/);
+  assert.match(html, /Building systems/);
+  assert.match(html, /View selected work/);
   assert.match(html, /ScribeFlow/);
-  assert.match(html, /Search Typeahead/);
+  assert.match(html, /Distributed Search Typeahead System/);
   assert.match(html, /LexGuard/);
   assert.match(html, /Teaching Assistant experience/);
   assert.match(html, /Teaching Assistant — MERN Full-Stack Development/);
@@ -58,8 +58,11 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /href="https:\/\/in\.linkedin\.com\/in\/nipun-thumu17"/);
   assert.match(html, /href="\/resume\.pdf"/);
   assert.match(html, /download="Nipun_Patel_Thumu_Resume\.pdf"/);
-  assert.match(html, /Download résumé/);
-  assert.match(html, /profile\.jpg/);
+  assert.match(html, /Email me/);
+  assert.match(html, /class="contact-orbit"/);
+  assert.match(html, /src="\/nipun-character-v1\.webp"/);
+  assert.match(html, /Stylized illustrated portrait of Nipun wearing sunglasses and a glasses cord/);
+  assert.doesNotMatch(html, /profile\.jpg/);
   assert.doesNotMatch(html, /_vinext\/image/);
   assert.doesNotMatch(html, /YOUR_|codex-preview|Starter Project|SkeletonPreview/);
 });
@@ -125,9 +128,10 @@ test("renders accessible shared navigation", async () => {
 });
 
 test("renders confirmed profile facts and keeps optional details private", async () => {
-  const [profile, page] = await Promise.all([
+  const [profile, page, journeyHero] = await Promise.all([
     readFile(new URL("../app/data/profile.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/JourneyHero.tsx", import.meta.url), "utf8"),
   ]);
 
   assert.match(profile, /professionalEmail: "nipunthumu17@gmail\.com"/);
@@ -139,9 +143,25 @@ test("renders confirmed profile facts and keeps optional details private", async
   assert.match(profile, /institutionCompletionYear: "2028"/);
   assert.match(profile, /internshipAvailability: "Available for software engineering internships year-round"/);
   assert.match(profile, /profilePhotoPath: "\/profile\.jpg"/);
+  assert.match(profile, /profileIllustrationPath: "\/nipun-character-v1\.webp"/);
   assert.match(profile, /resumePath: "\/resume\.pdf"/);
-  assert.match(page, /Portrait of/);
+  assert.doesNotMatch(page, /Portrait of|profilePhotoPath/);
+  assert.doesNotMatch(journeyHero, /fillText\(["']17["']/);
   assert.doesNotMatch(page, /YOUR_EMAIL_HERE|YOUR_LINKEDIN/);
+});
+
+test("keeps contact destinations unique between the contact moment and footer", async () => {
+  const [page, footer] = await Promise.all([
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/SiteFooter.tsx", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(page, /contact-orbit-primary/);
+  assert.match(page, /contact-orbit-satellite/);
+  assert.doesNotMatch(page, /profile\.resumePath|profile\.githubUrl/);
+  assert.doesNotMatch(footer, /profile\.professionalEmail|profile\.linkedInUrl/);
+  assert.match(footer, /profile\.resumePath/);
+  assert.match(footer, /profile\.githubUrl/);
 });
 
 test("does not publish unconfirmed TA claims or private employment information", async () => {

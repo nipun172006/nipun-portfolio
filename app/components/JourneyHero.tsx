@@ -88,25 +88,6 @@ const createPerson = (helper = false): PersonRig => {
     bridge.position.set(0, 3.12, 0.235);
     group.add(leftLens, rightLens, bridge);
 
-    const jerseyCanvas = document.createElement("canvas");
-    jerseyCanvas.width = 128;
-    jerseyCanvas.height = 128;
-    const jerseyContext = jerseyCanvas.getContext("2d");
-    if (jerseyContext) {
-      jerseyContext.clearRect(0, 0, 128, 128);
-      jerseyContext.fillStyle = "#e9e6de";
-      jerseyContext.font = "700 76px Arial";
-      jerseyContext.textAlign = "center";
-      jerseyContext.fillText("17", 64, 89);
-    }
-    const jerseyTexture = new THREE.CanvasTexture(jerseyCanvas);
-    jerseyTexture.colorSpace = THREE.SRGBColorSpace;
-    const jerseyMark = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.34, 0.34),
-      new THREE.MeshBasicMaterial({ map: jerseyTexture, transparent: true, side: THREE.DoubleSide }),
-    );
-    jerseyMark.position.set(0, 2.3, 0.31);
-    group.add(jerseyMark);
   }
 
   const shoulders: [THREE.Vector3, THREE.Vector3] = [
