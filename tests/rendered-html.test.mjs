@@ -38,6 +38,7 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /ScribeFlow/);
   assert.match(html, /Distributed Search Typeahead System/);
   assert.match(html, /LexGuard/);
+  assert.match(html, /href="https:\/\/lexguard-fawn\.vercel\.app\/"/);
   assert.match(html, /Teaching Assistant experience/);
   assert.match(html, /Teaching Assistant — MERN Full-Stack Development/);
   assert.match(html, /Buddy — First-Year Computer Science Curriculum/);
@@ -93,7 +94,7 @@ test("renders the project index with source-only fallbacks", async () => {
   assert.match(html, /SQLite fallback/i);
   assert.match(html, /Source only/);
   assert.match(html, /href="https:\/\/scribeflow\.onrender\.com\/"/);
-  assert.match(html, /href="https:\/\/lexguard-6ed6jofgeq-uc\.a\.run\.app\/"/);
+  assert.match(html, /href="https:\/\/lexguard-fawn\.vercel\.app\/"/);
   assert.match(html, /href="https:\/\/mern-final-project-phi\.vercel\.app\/"/);
   assert.match(html, /Live demo/);
 });
@@ -114,6 +115,9 @@ for (const [slug, name] of [
     assert.match(html, /Testing and reliability/);
     assert.match(html, /Current limitations/);
     assert.match(html, /Back to projects/);
+    if (slug === "lexguard") {
+      assert.match(html, /href="https:\/\/lexguard-fawn\.vercel\.app\/"/);
+    }
   });
 }
 

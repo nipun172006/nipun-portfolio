@@ -203,7 +203,7 @@ export const featuredProjects: FeaturedProject[] = [
       "Server-side Gemini access, strict structured output, normalization, and a deterministic fallback keep the report interface predictable.",
     stack: ["TypeScript", "React", "Express", "Gemini", "Vertex AI", "Vite"],
     source: "https://github.com/nipun172006/lexguard",
-    demo: "https://lexguard-6ed6jofgeq-uc.a.run.app/",
+    demo: "https://lexguard-fawn.vercel.app/",
     accent: "amber",
     role: "Hackathon prototype · repository owner",
     status: "Prototype · live demo available · source available",
@@ -229,7 +229,7 @@ export const featuredProjects: FeaturedProject[] = [
     decisions: [
       {
         title: "Keep model credentials server-side",
-        body: "Production uses the Cloud Run service identity with Vertex AI; local development can use a server-only Gemini key. The frontend never receives provider credentials.",
+        body: "The Vercel demo calls the Gemini Developer API with a server-only key. The original Cloud Run setup supported Vertex AI through its service identity. Neither setup exposes provider credentials to the frontend.",
       },
       {
         title: "Design around a report schema",

@@ -159,7 +159,7 @@ def build_resume() -> None:
         ),
         (
             "LexGuard - AI Contract Analyzer",
-            link("Live Demo", "https://lexguard-6ed6jofgeq-uc.a.run.app/"),
+            link("Live Demo", "https://lexguard-fawn.vercel.app/"),
             "TypeScript | React | Express.js | Gemini | Vertex AI",
             [
                 "Built a contract-intelligence prototype that converts risky clauses into plain-language consequences, obligations, and negotiation prompts.",
